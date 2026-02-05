@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart Interview Preparation Platform (AI Coach)
 
 Production-ready full-stack web app: React frontend + FastAPI backend + PostgreSQL + AI (question generation, answer evaluation, skill gap analysis).
@@ -49,3 +50,7 @@ See **backend/README.md** and **frontend/README.md** for detailed setup.
 ## Features
 
 - Auth (signup/login), Resume upload & parse, Job descriptions, Skill gap analysis, AI-generated questions, Mock sessions with answer evaluation and feedback, Dashboard with session scores (Recharts).
+=======
+# Interview-Practice
+Interview Practice is an AI-powered platform that helps candidates prepare for technical and HR interviews. It offers mock interviews, real-time feedback, question analysis, and performance tracking to improve confidence, communication, and job readiness.
+>>>>>>> fe704430c3ab977d26bf28acada6fd4e57f85c6e
