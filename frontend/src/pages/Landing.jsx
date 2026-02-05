@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const TESTIMONIALS = [
@@ -124,13 +124,7 @@ function TestimonialSlider() {
 }
 
 function LandingHeader() {
-  const { isAuthenticated, logout } = useAuth();
-  const navigate = useNavigate();
-
-  function handleLogout() {
-    logout();
-    navigate("/");
-  }
+  const { isAuthenticated } = useAuth();
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -157,20 +151,12 @@ function LandingHeader() {
         </nav>
         <div className="flex items-center gap-3">
           {isAuthenticated ? (
-            <>
-              <Link
-                to="/profile"
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-              >
-                My Profile
-              </Link>
-              <button
-                onClick={handleLogout}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-              >
-                Log out
-              </button>
-            </>
+            <Link
+              to="/profile"
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              My Profile
+            </Link>
           ) : (
             <>
               <Link
