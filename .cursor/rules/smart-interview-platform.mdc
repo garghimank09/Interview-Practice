@@ -1,0 +1,70 @@
+---
+description: Smart Interview Preparation Platform (AI Coach) - backend, DB, AI, and API conventions
+alwaysApply: true
+---
+
+# Smart Interview Preparation Platform – Conventions
+
+## Tech Stack (mandatory)
+- **Backend**: Python + FastAPI; lives in `backend/` (run from `backend/`: `uvicorn web.main:app --reload`).
+- **Database**: PostgreSQL
+- **ORM**: SQLAlchemy 2.0 style
+- **Migrations**: Alembic
+- **Auth**: JWT
+- **Design**: Async-first, environment-based config, type hints everywhere
+
+## Architecture
+- **Clean Architecture**: routes → services → repositories; no business logic in routes.
+- **Layers**: `web/api/`, `web/services/`, `web/repositories/`, `web/schemas/` (Pydantic). All DB access only via repository layer.
+
+## Database
+- UUID primary keys for all tables.
+- Use PostgreSQL JSONB only for flexible AI outputs (e.g. LLM response payloads).
+- Proper indexing and foreign keys; no business logic in migrations or raw SQL.
+
+## AI / ML
+- **Separate module**: All AI logic in `web/ai_engine` module (or package).
+- **No prompts in routes**: Do not hardcode prompts in route handlers.
+- **Prompts**: Reusable, parameterized (e.g. in `web/ai_engine/prompts.py` or similar).
+- **Explainability**: AI responses must include why a score or decision was given (e.g. `reasoning` or `explanation` field).
+
+## API
+- **RESTful**, versioned base path: `/api/v1`.
+- Clear request/response schemas with Pydantic.
+- Meaningful HTTP status codes; centralized error handling (e.g. exception handlers).
+
+## Code Quality
+- Production-grade, readable code; docstrings for services and AI logic.
+- No magic numbers/strings; use constants or config.
+- PEP8; no mock/placeholder logic unless explicitly requested.
+
+## Examples
+
+**Route (thin):**
+```python
+# Route only delegates; no business or DB logic
+@router.post("/sessions", status_code=status.HTTP_201_CREATED)
+async def create_session(req: SessionCreate, svc: InterviewSessionService = Depends()) -> SessionResponse:
+    return await svc.create(req)
+```
+
+**Service (orchestration, no direct DB):**
+```python
+# Service uses repository and ai_engine; no raw SQL/session here
+async def evaluate_response(self, session_id: UUID, answer: str) -> EvaluationResult:
+    session = await self.session_repo.get_by_id(session_id)
+    evaluation = await self.ai_engine.evaluate_answer(session.question, answer)
+    await self.eval_repo.create(session_id, evaluation)
+    return evaluation
+```
+
+**AI response with explainability:**
+```python
+# Always include reasoning in AI response schemas
+class EvaluationResult(BaseModel):
+    score: float
+    feedback: str
+    reasoning: str  # Why this score was given
+```
+
+Assume a real SaaS product: prefer clarity and maintainability; briefly explain architectural decisions in comments where helpful.
