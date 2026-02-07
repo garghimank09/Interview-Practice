@@ -68,24 +68,37 @@ export default function Resumes() {
 
   return (
     <Layout>
-      <h1 className="text-2xl font-bold text-slate-900 mb-6">Resumes</h1>
-      <div className="rounded-xl bg-white border border-slate-200 p-6 mb-6 shadow-sm">
+      <h1 className="text-2xl font-bold text-slate-900 mb-2">Resumes</h1>
+      <p className="text-slate-600 mb-6">Upload your resume to get role suggestions and use it for mock interviews.</p>
+
+      <div className="card-3d rounded-2xl card-tint-indigo p-6 mb-6">
         <label className="block font-medium text-slate-900 mb-2">Upload resume (PDF or Word)</label>
         <input
           type="file"
           accept=".pdf,.doc,.docx"
           onChange={handleUpload}
           disabled={uploading}
-          className="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:font-medium hover:file:bg-blue-700"
+          className="block w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:bg-gradient-to-r file:from-brand-primary file:to-indigo-500 file:text-white file:font-medium file:shadow-lg file:shadow-indigo-200/50 hover:file:opacity-90 file:transition-all file:cursor-pointer"
         />
         {error && <p className="mt-2 text-red-600 text-sm">{error}</p>}
         {uploading && <p className="mt-2 text-slate-600 text-sm">Uploading and parsing...</p>}
       </div>
 
       {loading ? (
-        <p className="text-slate-600">Loading...</p>
+        <div className="card-3d rounded-2xl card-tint-slate p-8 text-center">
+          <div className="inline-block w-8 h-8 border-2 border-brand-primary border-t-transparent rounded-full animate-spin mb-3" />
+          <p className="text-slate-600">Loading...</p>
+        </div>
       ) : resumes.length === 0 ? (
-        <p className="text-slate-600">No resumes yet. Upload a PDF or Word (.docx) to get started.</p>
+        <div className="card-3d rounded-2xl card-tint-cyan p-10 md:p-12 text-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-primary/20 to-indigo-500/20 flex items-center justify-center border border-white/50">
+            <svg className="w-8 h-8 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0118 9.586V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h2 className="text-lg font-semibold text-slate-900 mb-2">No resumes yet</h2>
+          <p className="text-slate-600 text-sm max-w-md mx-auto">Upload a PDF or Word (.docx) above to get started.</p>
+        </div>
       ) : (() => {
         const r = displayResume ?? resumes[0];
         if (!r) return null;
@@ -96,18 +109,18 @@ export default function Resumes() {
         const skills = Array.isArray(details.skills) ? details.skills : [];
         const experience = Array.isArray(details.experience) ? details.experience : [];
         const projects = Array.isArray(details.projects) ? details.projects : [];
-        const containerClass = "rounded-lg border border-slate-200 bg-white p-4 shadow-sm";
+        const containerClass = "card-3d rounded-xl card-tint-slate p-4";
         const labelClass = "text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5";
         return (
           <>
-          <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden mb-6">
-            <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 flex flex-wrap items-center gap-3">
+          <div className="rounded-2xl card-tint-indigo overflow-hidden mb-6">
+            <div className="border-b border-white/40 bg-white/40 px-4 py-3 flex flex-wrap items-center gap-3">
               <h2 className="text-slate-900 font-semibold">{r.filename}</h2>
               {resumes.length > 1 && (
                 <select
                   value={r.id}
                   onChange={(e) => setDisplayResume(resumes.find((x) => x.id === e.target.value) ?? r)}
-                  className="rounded-lg border border-slate-300 bg-white text-slate-900 text-sm px-2 py-1.5 focus:ring-2 focus:ring-blue-500"
+                  className="rounded-xl border border-white/50 bg-white/60 text-slate-900 text-sm px-3 py-2 focus:ring-2 focus:ring-brand-primary focus:border-brand-primary"
                 >
                   {resumes.map((res) => (
                     <option key={res.id} value={res.id}>{res.filename}</option>
@@ -161,7 +174,7 @@ export default function Resumes() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm mb-6">
+          <div className="card-3d rounded-2xl card-tint-warm p-6 mb-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Related roles</p>
             <p className="text-slate-600 text-sm mb-3">Multiple roles suggested from your resume skills and projects.</p>
             {suggestedRolesLoading ? (
@@ -171,7 +184,7 @@ export default function Resumes() {
             ) : (
               <ul className="flex flex-wrap gap-2">
                 {suggestedRoles.map((roleName, i) => (
-                  <li key={i} className="rounded-lg border border-slate-200 bg-slate-50/50 px-4 py-2 text-slate-900 font-medium text-sm">
+                  <li key={i} className="rounded-xl border border-white/50 bg-white/50 px-4 py-2 text-slate-900 font-medium text-sm hover:bg-white/80 transition-colors">
                     {roleName}
                   </li>
                 ))}

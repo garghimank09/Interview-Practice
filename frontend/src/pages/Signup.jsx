@@ -61,10 +61,10 @@ export default function Signup() {
   return (
     <div className="min-h-screen flex">
       {/* Left: Form */}
-      <div className="w-full lg:w-[48%] flex flex-col justify-center px-6 sm:px-12 py-12 bg-white">
+      <div className="w-full lg:w-[48%] flex flex-col justify-center px-6 sm:px-12 py-12 bg-theme-auth-form">
         <div className="w-full max-w-md mx-auto">
           <Link to="/" className="inline-flex items-center gap-2 mb-10">
-            <span className="flex h-9 w-9 items-center justify-center rounded bg-blue-600 text-white font-bold text-sm">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-primary text-white font-bold text-sm shadow-lg shadow-indigo-200/50">
               S
             </span>
             <span className="font-bold text-slate-900 text-xl">Smart Interview Coach</span>
@@ -74,13 +74,13 @@ export default function Signup() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
-              <div className="rounded-lg bg-red-50 text-red-700 px-4 py-3 text-sm border border-red-100">
+              <div className="rounded-xl bg-red-50 text-red-700 px-4 py-3 text-sm border border-red-200">
                 {error}
               </div>
             )}
             <div>
               <label className="block text-slate-700 text-sm font-medium mb-2">Email</label>
-              <div className="relative rounded-lg border border-slate-300 bg-white focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+              <div className="relative rounded-xl border border-slate-200 bg-white/80 focus-within:ring-2 focus-within:ring-brand-primary focus-within:border-brand-primary shadow-sm">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -91,14 +91,14 @@ export default function Signup() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full pl-11 pr-4 py-3 rounded-lg border-0 bg-transparent text-slate-900 placeholder-slate-400 focus:ring-0"
+                  className="w-full pl-11 pr-4 py-3 rounded-xl border-0 bg-transparent text-slate-900 placeholder-slate-400 focus:ring-0"
                   required
                 />
               </div>
             </div>
             <div>
               <label className="block text-slate-700 text-sm font-medium mb-2">Password</label>
-              <div className="relative rounded-lg border border-slate-300 bg-white focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+              <div className="relative rounded-xl border border-slate-200 bg-white/80 focus-within:ring-2 focus-within:ring-brand-primary focus-within:border-brand-primary shadow-sm">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -109,7 +109,7 @@ export default function Signup() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password (min 6 characters)"
-                  className="w-full pl-11 pr-4 py-3 rounded-lg border-0 bg-transparent text-slate-900 placeholder-slate-400 focus:ring-0"
+                  className="w-full pl-11 pr-4 py-3 rounded-xl border-0 bg-transparent text-slate-900 placeholder-slate-400 focus:ring-0"
                   required
                   minLength={6}
                 />
@@ -117,11 +117,11 @@ export default function Signup() {
             </div>
             <p className="text-slate-600 text-xs">
               By clicking &quot;Get Started Free&quot;, you agree to our{" "}
-              <Link to="/" className="text-blue-600 underline hover:no-underline">Terms & Conditions</Link>
+              <Link to="/" className="text-brand-primary underline hover:no-underline">Terms & Conditions</Link>
             </p>
             <button
               type="submit"
-              className="w-full rounded-lg bg-blue-600 py-3.5 font-semibold text-white hover:bg-blue-700 transition"
+              className="w-full rounded-xl bg-brand-primary py-3.5 font-semibold text-white hover:bg-indigo-600 shadow-lg shadow-indigo-200/50 transition"
             >
               Get Started Free
             </button>
@@ -129,7 +129,7 @@ export default function Signup() {
 
           <p className="mt-10 text-center text-slate-600 text-sm">
             Already have an account ?{" "}
-            <Link to="/login" className="text-blue-600 font-semibold underline hover:no-underline">
+            <Link to="/login" className="text-brand-primary font-semibold underline hover:no-underline">
               Login
             </Link>
           </p>
@@ -137,7 +137,7 @@ export default function Signup() {
       </div>
 
       {/* Right: Hear it from our students – testimonial slider */}
-      <div className="hidden lg:flex lg:w-[52%] bg-[#1e3a5f] relative overflow-hidden flex-col justify-center px-12 py-16">
+      <div className="hidden lg:flex lg:w-[52%] bg-theme-auth-panel relative overflow-hidden flex-col justify-center px-12 py-16">
         <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_center,_rgba(147,197,253,0.4)_1px,_transparent_1px)] [background-size:24px_24px]" />
         <div className="absolute right-8 top-20 text-[140px] font-bold text-white/[0.06] select-none leading-none">
           66
@@ -165,7 +165,7 @@ export default function Signup() {
             >
               {TESTIMONIALS.map((t, i) => (
                 <div key={i} className="w-full shrink-0 pr-4">
-                  <div className="rounded-xl bg-white p-5 shadow-lg flex gap-4">
+                  <div className="rounded-xl bg-white/95 border border-white/80 p-5 shadow-lg flex gap-4">
                     <span className="h-14 w-14 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold text-lg shrink-0">
                       {t.name.charAt(0)}
                     </span>

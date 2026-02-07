@@ -3,5 +3,217 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: Satoshi, system-ui, sans-serif;
+}
+
+/* Glass morphism base */
+.glass {
+  background: rgba(241, 245, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(79, 70, 229, 0.1);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+}
+
+/* Soft tinted cards – subtle color, easy on eyes */
+.card-tint-indigo {
+  background: linear-gradient(135deg, rgba(238, 242, 255, 0.95) 0%, rgba(255, 255, 255, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(79, 70, 229, 0.12);
+  border-left: 3px solid rgba(79, 70, 229, 0.5);
+  box-shadow: 0 8px 32px rgba(79, 70, 229, 0.06);
+}
+.card-tint-cyan {
+  background: linear-gradient(135deg, rgba(236, 254, 255, 0.95) 0%, rgba(255, 255, 255, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(8, 145, 178, 0.12);
+  border-left: 3px solid rgba(8, 145, 178, 0.45);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.06);
+}
+.card-tint-warm {
+  background: linear-gradient(135deg, rgba(255, 248, 240, 0.95) 0%, rgba(255, 255, 255, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(251, 146, 60, 0.15);
+  border-left: 3px solid rgba(251, 146, 60, 0.4);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.06);
+}
+.card-tint-slate {
+  background: linear-gradient(135deg, rgba(241, 245, 249, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(100, 116, 139, 0.15);
+  border-left: 3px solid rgba(100, 116, 139, 0.35);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.06);
+}
+.card-tint-violet {
+  background: linear-gradient(135deg, rgba(245, 243, 255, 0.95) 0%, rgba(255, 255, 255, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-left: 3px solid rgba(124, 58, 237, 0.4);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.06);
+}
+/* Main content panel – themed surface + interactive animated background */
+.content-panel-tint {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #e0e7ff 0%, #eef2ff 50%, #e0f2fe 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  box-shadow: 0 8px 32px rgba(79, 70, 229, 0.08);
+}
+
+/* Animated gradient layer inside the container */
+.content-panel-tint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(199, 210, 254, 0.4) 25%,
+    rgba(165, 243, 252, 0.35) 50%,
+    rgba(221, 214, 254, 0.4) 75%,
+    transparent 100%
+  );
+  background-size: 300% 300%;
+  animation: panel-bg-drift 16s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Subtle moving dots / grid overlay */
+.content-panel-tint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(circle at 1px 1px, rgba(79, 70, 229, 0.07) 1px, transparent 0);
+  background-size: 32px 32px;
+  background-position: 0 0;
+  animation: panel-dots-move 30s linear infinite;
+  pointer-events: none;
+}
+
+/* Keep panel content above the animated layers */
+.content-panel-tint > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes panel-bg-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes panel-dots-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 32px 32px; }
+}
+
+/* 3D card hover */
+.card-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+}
+
+.card-3d:hover {
+  transform: translateY(-8px) rotateX(2deg) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.18);
+}
+
+/* Nav link hover underline animation */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #4f46e5, #0891b2);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Button hover lift + glow */
+.btn-glass {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-glass:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(79, 70, 229, 0.25);
+}
+
+/* Subtle floating background orbs */
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Page background: professional theme mesh */
+.bg-mesh {
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 30% 10%, rgba(79, 70, 229, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 100% 60% at 85% 15%, rgba(8, 145, 178, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 100% at 10% 70%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 70% at 90% 85%, rgba(79, 70, 229, 0.06) 0%, transparent 45%);
+  background-size: 100% 100%;
+  min-height: 100vh;
+}
+
+/* Auth pages (Login/Signup) – form side: soft themed surface */
+.bg-theme-auth-form {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 50%, #eef2ff 100%);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }

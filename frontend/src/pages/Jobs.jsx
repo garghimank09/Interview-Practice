@@ -43,21 +43,21 @@ export default function Jobs() {
         <h1 className="text-2xl font-bold text-slate-900">Job descriptions</h1>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="rounded-lg bg-blue-600 px-4 py-2 text-white font-medium hover:bg-blue-700"
+          className="btn-glass rounded-xl bg-gradient-to-r from-brand-primary to-indigo-500 px-4 py-2 text-white font-medium shadow-lg shadow-indigo-200/50"
         >
           {showForm ? "Cancel" : "Add job"}
         </button>
       </div>
 
       {showForm && (
-        <form onSubmit={handleCreate} className="rounded-xl bg-white border border-slate-200 p-6 mb-6 space-y-4 shadow-sm">
+        <form onSubmit={handleCreate} className="card-3d rounded-2xl card-tint-indigo p-6 mb-6 space-y-4">
           {error && <p className="text-red-600 text-sm">{error}</p>}
           <div>
             <label className="block text-slate-700 text-sm font-medium mb-1">Title *</label>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full rounded-xl border border-slate-300 bg-white/80 text-slate-900 px-3 py-2 focus:ring-2 focus:ring-brand-primary focus:border-brand-primary"
               required
             />
           </div>
@@ -66,7 +66,7 @@ export default function Jobs() {
             <input
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full rounded-xl border border-slate-300 bg-white/80 text-slate-900 px-3 py-2 focus:ring-2 focus:ring-brand-primary focus:border-brand-primary"
             />
           </div>
           <div>
@@ -74,7 +74,7 @@ export default function Jobs() {
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full rounded-xl border border-slate-300 bg-white/80 text-slate-900 px-3 py-2 focus:ring-2 focus:ring-brand-primary focus:border-brand-primary"
               rows={3}
             />
           </div>
@@ -83,28 +83,46 @@ export default function Jobs() {
             <textarea
               value={requirements}
               onChange={(e) => setRequirements(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full rounded-xl border border-slate-300 bg-white/80 text-slate-900 px-3 py-2 focus:ring-2 focus:ring-brand-primary focus:border-brand-primary"
               rows={3}
             />
           </div>
-          <button type="submit" className="rounded-lg bg-blue-600 px-4 py-2 text-white font-medium hover:bg-blue-700">
+          <button type="submit" className="btn-glass rounded-xl bg-gradient-to-r from-brand-primary to-indigo-500 px-4 py-2 text-white font-medium shadow-lg shadow-indigo-200/50">
             Save
           </button>
         </form>
       )}
 
-      <h2 className="font-semibold text-slate-900 mb-3">Your jobs</h2>
+      <h2 className="font-semibold text-slate-900 mb-4">Your jobs</h2>
       {loading ? (
-        <p className="text-slate-600">Loading...</p>
+        <div className="card-3d rounded-2xl card-tint-slate p-8 text-center">
+          <div className="inline-block w-8 h-8 border-2 border-brand-primary border-t-transparent rounded-full animate-spin mb-3" />
+          <p className="text-slate-600">Loading...</p>
+        </div>
       ) : jobs.length === 0 ? (
-        <p className="text-slate-600">No jobs yet. Add one to generate questions and run mock interviews.</p>
+        <div className="card-3d rounded-2xl card-tint-cyan p-10 md:p-12 text-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-primary/20 to-indigo-500/20 flex items-center justify-center border border-white/50">
+            <svg className="w-8 h-8 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 className="text-lg font-semibold text-slate-900 mb-2">No jobs yet</h3>
+          <p className="text-slate-600 text-sm max-w-md mx-auto mb-6">Add a job above to generate questions and run mock interviews.</p>
+          <button
+            type="button"
+            onClick={() => setShowForm(true)}
+            className="btn-glass inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-primary to-indigo-500 px-5 py-2.5 text-white font-medium shadow-lg shadow-indigo-200/50"
+          >
+            Add job
+          </button>
+        </div>
       ) : (
-        <ul className="space-y-2">
+        <ul className="space-y-3">
           {jobs.map((j) => (
             <li key={j.id}>
               <Link
                 to={`/jobs/${j.id}`}
-                className="block rounded-lg bg-white border border-slate-200 px-4 py-3 hover:border-blue-500 transition shadow-sm"
+                className="card-3d block rounded-xl card-tint-violet px-5 py-4 hover:border-brand-primary/50 transition-all"
               >
                 <span className="font-medium text-slate-900">{j.title}</span>
                 {j.company && <span className="text-slate-600 text-sm ml-2">· {j.company}</span>}

@@ -43,10 +43,10 @@ export default function Profile() {
   return (
     <Layout>
       {/* Profile header */}
-      <div className="mb-8 rounded-xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
+      <div className="card-3d mb-8 rounded-2xl card-tint-indigo p-6 md:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-blue-600 text-2xl font-bold text-white">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-primary to-indigo-500 text-2xl font-bold text-white shadow-lg shadow-indigo-200/50">
               {me?.email?.charAt(0).toUpperCase() ?? "?"}
             </div>
             <div>
@@ -65,7 +65,7 @@ export default function Profile() {
           </div>
           <button
             onClick={handleLogout}
-            className="self-start sm:self-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition"
+            className="btn-glass self-start sm:self-center rounded-xl border border-white/50 bg-white/50 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-white/80 hover:border-slate-300 transition-all"
           >
             Log out
           </button>
@@ -73,14 +73,14 @@ export default function Profile() {
       </div>
 
       {/* Dashboard section inside profile */}
-      <div className="mb-8">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Dashboard</h2>
-        <p className="text-slate-600 text-sm mb-6">Overview of your progress and activity</p>
+      <div className="mb-6 mt-2">
+        <h2 className="text-lg font-semibold text-slate-900 mb-1">Dashboard</h2>
+        <p className="text-slate-600 text-sm">Overview of your progress and activity</p>
       </div>
 
       {/* Account & Activity */}
       <div className="grid gap-6 md:grid-cols-3 mb-8">
-        <div className="md:col-span-2 rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="card-3d md:col-span-2 rounded-2xl card-tint-cyan p-5">
           <p className="text-xs font-medium uppercase tracking-wider text-slate-500 mb-2">Account</p>
           {loading ? (
             <p className="text-slate-600 text-sm">Loading...</p>
@@ -93,7 +93,7 @@ export default function Profile() {
             <p className="text-slate-600 text-sm">Could not load profile.</p>
           )}
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="card-3d rounded-2xl card-tint-warm p-5">
           <p className="text-xs font-medium uppercase tracking-wider text-slate-500 mb-3">Activity</p>
           {loading ? (
             <p className="text-slate-600 text-sm">Loading...</p>
@@ -120,7 +120,7 @@ export default function Profile() {
 
       {/* Strengths & areas to improve */}
       <div className="grid gap-6 md:grid-cols-2 mb-8">
-        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="card-3d rounded-2xl card-tint-indigo p-5">
           <p className="text-xs font-medium uppercase tracking-wider text-slate-500 mb-3">Strengths</p>
           {loading ? (
             <p className="text-slate-600 text-sm">Loading...</p>
@@ -139,7 +139,7 @@ export default function Profile() {
             </ul>
           )}
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="card-3d rounded-2xl card-tint-warm p-5">
           <p className="text-xs font-medium uppercase tracking-wider text-slate-500 mb-3">Areas to improve</p>
           {loading ? (
             <p className="text-slate-600 text-sm">Loading...</p>
@@ -161,7 +161,7 @@ export default function Profile() {
       </div>
 
       {/* Session scores chart */}
-      <div className="rounded-lg border border-slate-200 bg-white p-5 mb-8 shadow-sm">
+      <div className="card-3d rounded-2xl card-tint-slate p-5 mb-8">
         <p className="text-xs font-medium uppercase tracking-wider text-slate-500 mb-4">Session scores (last 10)</p>
         {loading ? (
           <p className="text-slate-600 text-sm">Loading...</p>
@@ -174,7 +174,7 @@ export default function Profile() {
                 <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
                 <YAxis stroke="#64748b" domain={[0, 100]} />
                 <Tooltip contentStyle={{ backgroundColor: "#fff", border: "1px solid #e2e8f0" }} />
-                <Bar dataKey="score" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="score" fill="#4f46e5" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -196,7 +196,7 @@ export default function Profile() {
               <li key={s.id}>
                 <Link
                   to={`/sessions/${s.id}`}
-                  className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 hover:border-blue-500 transition shadow-sm"
+                  className="card-3d flex items-center justify-between rounded-xl card-tint-violet px-4 py-3 hover:border-brand-primary/50 transition-all"
                 >
                   <span className="text-slate-900 font-medium">{s.title}</span>
                   <span className="text-slate-600 text-sm tabular-nums">

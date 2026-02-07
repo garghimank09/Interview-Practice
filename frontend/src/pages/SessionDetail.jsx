@@ -64,7 +64,7 @@ export default function SessionDetail() {
       )}
 
       {lastEvaluation && (
-        <div className="rounded-xl bg-white border border-slate-200 p-6 mb-6 shadow-sm">
+        <div className="card-3d rounded-2xl card-tint-indigo p-6 mb-6">
           <h3 className="font-semibold text-slate-900 mb-2">Last feedback</h3>
           <p className="text-slate-700 text-sm mb-1"><strong>Score:</strong> {Math.round(lastEvaluation.score)}%</p>
           <p className="text-slate-700 text-sm mb-1">{lastEvaluation.feedback}</p>
@@ -80,25 +80,25 @@ export default function SessionDetail() {
       )}
 
       {done ? (
-        <div className="rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+        <div className="card-3d rounded-2xl card-tint-cyan p-6">
           <h2 className="font-semibold text-slate-900 mb-2">Session complete</h2>
           <p className="text-slate-600">You answered all questions. Review feedback above or go back to the dashboard.</p>
         </div>
       ) : currentQuestion ? (
-        <div className="rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+        <div className="card-3d rounded-2xl card-tint-indigo p-6">
           <p className="text-slate-500 text-sm mb-1">{currentQuestion.category || "Question"}</p>
           <p className="text-slate-900 text-lg mb-4">{currentQuestion.question_text}</p>
           <textarea
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
             placeholder="Type your answer..."
-            className="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-3 min-h-[120px] focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full rounded-xl border border-slate-200 bg-white/80 text-slate-900 px-3 py-3 min-h-[120px] focus:ring-2 focus:ring-brand-primary focus:border-brand-primary"
             rows={5}
           />
           <button
             onClick={handleSubmitAnswer}
             disabled={submitting || !answer.trim()}
-            className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-white font-medium hover:bg-blue-700 disabled:opacity-50"
+            className="mt-4 rounded-xl bg-brand-primary px-4 py-2 text-white font-medium hover:bg-indigo-600 disabled:opacity-50 shadow-lg shadow-indigo-200/50"
           >
             {submitting ? "Submitting..." : "Submit & get feedback"}
           </button>
